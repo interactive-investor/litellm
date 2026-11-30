@@ -195,6 +195,10 @@ def cost_description(key: str) -> Optional[str]:
         return "Flex service-tier rate for the same-named base field."
     if key.endswith("_priority"):
         return "Priority service-tier rate for the same-named base field."
+    if "_above_12hr" in key or "_above_1hr" in key:
+        ttl = "12 hours" if "_above_12hr" in key else "1 hour"
+        token_part = " Also applies above the token threshold in the field name." if key.count("_above_") > 1 else ""
+        return f"Cache write rate for a cache TTL above {ttl}.{token_part}"
     if "_above_" in key:
         return "Rate applied once the prompt exceeds the token threshold in the field name."
     return None

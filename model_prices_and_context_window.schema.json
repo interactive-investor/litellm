@@ -92,27 +92,27 @@
         "cache_creation_input_token_cost_above_12hr": {
           "type": "number",
           "minimum": 0,
-          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+          "description": "Cache write rate for a cache TTL above 12 hours."
         },
         "cache_creation_input_token_cost_above_12hr_above_272k_tokens": {
           "type": "number",
           "minimum": 0,
-          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+          "description": "Cache write rate for a cache TTL above 12 hours. Also applies above the token threshold in the field name."
         },
         "cache_creation_input_token_cost_above_1hr": {
           "type": "number",
           "minimum": 0,
-          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+          "description": "Cache write rate for a cache TTL above 1 hour."
         },
         "cache_creation_input_token_cost_above_1hr_above_100k_tokens": {
           "type": "number",
           "minimum": 0,
-          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+          "description": "Cache write rate for a cache TTL above 1 hour. Also applies above the token threshold in the field name."
         },
         "cache_creation_input_token_cost_above_1hr_above_200k_tokens": {
           "type": "number",
           "minimum": 0,
-          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+          "description": "Cache write rate for a cache TTL above 1 hour. Also applies above the token threshold in the field name."
         },
         "cache_creation_input_token_cost_above_200k_tokens": {
           "type": "number",
