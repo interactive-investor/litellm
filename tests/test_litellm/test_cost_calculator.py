@@ -5000,7 +5000,7 @@ def test_completion_cost_ocr_ignores_deployment_pricing_without_custom_pricing_f
 @pytest.mark.parametrize(
     ("model", "prompt_usd", "completion_usd"),
     [
-        ("vertex_ai/gemini-4-carbon", 0.004, 0.02),
+        ("vertex_ai/gemini-4-carbon", 0.002, 0.01),
         ("vertex_ai/gemini-4-neon", 0.003, 0.015),
         ("vertex_ai/gemini-4-hydrogen", 0.0015, 0.0075),
         ("vertex_ai/claude-haiku-5-5", 0.0001, 0.0005),

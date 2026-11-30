@@ -24963,13 +24963,14 @@
         "google_maps_grounding_cost_per_query": 0.014
     },
     "vertex_ai/gemini-4-carbon": {
-        "input_cost_per_token": 4e-06,
+        "cache_read_input_token_cost": 1e-07,
+        "input_cost_per_token": 2e-06,
         "litellm_provider": "vertex_ai",
         "max_input_tokens": 1048576,
         "max_output_tokens": 65536,
         "max_tokens": 65536,
         "mode": "chat",
-        "output_cost_per_token": 2e-05,
+        "output_cost_per_token": 1e-05,
         "supports_function_calling": true,
         "supports_pdf_input": true,
         "supports_reasoning": true,
@@ -24979,6 +24980,7 @@
         "supports_vision": true
     },
     "vertex_ai/gemini-4-neon": {
+        "cache_read_input_token_cost": 1.5e-07,
         "input_cost_per_token": 3e-06,
         "litellm_provider": "vertex_ai",
         "max_input_tokens": 1048576,
@@ -24995,6 +24997,7 @@
         "supports_vision": true
     },
     "vertex_ai/gemini-4-hydrogen": {
+        "cache_read_input_token_cost": 7.5e-08,
         "input_cost_per_token": 1.5e-06,
         "litellm_provider": "vertex_ai",
         "max_input_tokens": 1048576,
