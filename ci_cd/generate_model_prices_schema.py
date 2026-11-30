@@ -28,6 +28,7 @@ EXTRA_BOOLEAN_KEYS = frozenset(
         "use_openai_responses_path",
         "bedrock_converse_supports_strict_tools",
         "thinking_always_on",
+        "thinking_on_by_default",
     }
 )
 
@@ -39,6 +40,16 @@ OBJECT_KEYS: dict[str, JsonSchema] = {
             "search_context_size_low": NONNEG_NUMBER,
             "search_context_size_medium": NONNEG_NUMBER,
             "search_context_size_high": NONNEG_NUMBER,
+        },
+        "additionalProperties": False,
+    },
+    "search_free_requests": {
+        "type": "object",
+        "description": "Free search quota per billing period, shared across the listed model group.",
+        "properties": {
+            "count": NONNEG_INTEGER,
+            "period": {"type": "string", "enum": ["day", "month"]},
+            "shared_group": STRING,
         },
         "additionalProperties": False,
     },
@@ -214,6 +225,14 @@ def string_key_schemas(modes: tuple) -> dict[str, JsonSchema]:
             "description": "Date the provider deprecates the model, YYYY-MM-DD.",
             "format": "date",
             "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+        },
+        "deprecation_source": {
+            "type": "string",
+            "description": "URL of the page announcing the deprecation.",
+        },
+        "successor_model": {
+            "type": "string",
+            "description": "Price map key of the model that replaces this one after deprecation.",
         },
         "web_search_billing_unit": {
             "type": "string",

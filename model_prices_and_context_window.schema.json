@@ -79,12 +79,32 @@
           "minimum": 0,
           "description": "USD per token written to the provider's prompt cache."
         },
+        "cache_creation_input_token_cost_above_100k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
         "cache_creation_input_token_cost_above_128k_tokens": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
         },
+        "cache_creation_input_token_cost_above_12hr": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
         "cache_creation_input_token_cost_above_1hr": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
+        "cache_creation_input_token_cost_above_1hr_above_100k_tokens": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
@@ -119,6 +139,10 @@
           "minimum": 0,
           "description": "Priority service-tier rate for the same-named base field."
         },
+        "cache_creation_input_token_cost_batches": {
+          "type": "number",
+          "minimum": 0
+        },
         "cache_creation_input_token_cost_flex": {
           "type": "number",
           "minimum": 0,
@@ -138,12 +162,22 @@
           "minimum": 0,
           "description": "USD per prompt token served from the provider's prompt cache."
         },
+        "cache_read_input_token_cost_above_100k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
         "cache_read_input_token_cost_above_128k_tokens": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
         },
         "cache_read_input_token_cost_above_200k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
+        "cache_read_input_token_cost_above_200k_tokens_batches": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
@@ -177,6 +211,10 @@
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
+        "cache_read_input_token_cost_batches": {
+          "type": "number",
+          "minimum": 0
         },
         "cache_read_input_token_cost_flex": {
           "type": "number",
@@ -217,6 +255,10 @@
           "format": "date",
           "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
         },
+        "deprecation_source": {
+          "type": "string",
+          "description": "URL of the page announcing the deprecation."
+        },
         "gemini_audio_only_live": {
           "type": "boolean"
         },
@@ -246,6 +288,10 @@
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
         },
         "input_cost_per_audio_token": {
+          "type": "number",
+          "minimum": 0
+        },
+        "input_cost_per_audio_token_batches": {
           "type": "number",
           "minimum": 0
         },
@@ -297,12 +343,22 @@
           "minimum": 0,
           "description": "USD per prompt token."
         },
+        "input_cost_per_token_above_100k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
         "input_cost_per_token_above_128k_tokens": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
         },
         "input_cost_per_token_above_200k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
+        "input_cost_per_token_above_200k_tokens_batches": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
@@ -487,12 +543,22 @@
           "minimum": 0,
           "description": "USD per generated token."
         },
+        "output_cost_per_token_above_100k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
         "output_cost_per_token_above_128k_tokens": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
         },
         "output_cost_per_token_above_200k_tokens": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rate applied once the prompt exceeds the token threshold in the field name."
+        },
+        "output_cost_per_token_above_200k_tokens_batches": {
           "type": "number",
           "minimum": 0,
           "description": "Rate applied once the prompt exceeds the token threshold in the field name."
@@ -623,9 +689,34 @@
           },
           "additionalProperties": false
         },
+        "search_free_requests": {
+          "type": "object",
+          "description": "Free search quota per billing period, shared across the listed model group.",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "period": {
+              "type": "string",
+              "enum": [
+                "day",
+                "month"
+              ]
+            },
+            "shared_group": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
         "source": {
           "type": "string",
           "description": "URL of the provider pricing/model page this entry was taken from."
+        },
+        "successor_model": {
+          "type": "string",
+          "description": "Price map key of the model that replaces this one after deprecation."
         },
         "supported_audio_formats": {
           "type": "array",
@@ -697,6 +788,9 @@
         "supports_computer_use": {
           "type": "boolean"
         },
+        "supports_continuation": {
+          "type": "boolean"
+        },
         "supports_embedding_image_input": {
           "type": "boolean"
         },
@@ -713,6 +807,9 @@
           "type": "boolean"
         },
         "supports_legacy_thinking": {
+          "type": "boolean"
+        },
+        "supports_logprobs": {
           "type": "boolean"
         },
         "supports_low_reasoning_effort": {
@@ -769,6 +866,9 @@
         "supports_sampling_params": {
           "type": "boolean"
         },
+        "supports_search_tools_with_functions": {
+          "type": "boolean"
+        },
         "supports_speed": {
           "type": "boolean"
         },
@@ -797,6 +897,9 @@
           "type": "boolean"
         },
         "thinking_always_on": {
+          "type": "boolean"
+        },
+        "thinking_on_by_default": {
           "type": "boolean"
         },
         "tiered_pricing": {
