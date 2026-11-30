@@ -5007,7 +5007,7 @@ def test_completion_cost_ocr_ignores_deployment_pricing_without_custom_pricing_f
         ("vertex_ai/claude-sonnet-5-5", 0.002, 0.01),
         ("xai/grok-4.7", 0.002, 0.006),
         ("azure/gpt-6.1-terra", 0.001, 0.005),
-        ("azure/gpt-6.1-sol", 0.002, 0.01),
+        ("azure/gpt-6.2-sol", 0.002, 0.01),
         ("azure/gpt-6.2-astra", 0.008, 0.04),
     ],
 )
