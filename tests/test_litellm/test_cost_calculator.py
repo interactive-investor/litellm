@@ -4995,3 +4995,46 @@ def test_completion_cost_ocr_ignores_deployment_pricing_without_custom_pricing_f
         litellm_logging_obj=logging_obj,
     )
     assert cost == 0.0
+
+
+@pytest.mark.parametrize(
+    ("model", "prompt_usd", "completion_usd"),
+    [
+        ("vertex_ai/gemini-4-carbon", 0.004, 0.02),
+        ("vertex_ai/gemini-4-neon", 0.003, 0.015),
+        ("vertex_ai/gemini-4-hydrogen", 0.0015, 0.0075),
+        ("vertex_ai/claude-haiku-5-5", 0.0001, 0.0005),
+        ("vertex_ai/claude-sonnet-5-5", 0.002, 0.01),
+        ("xai/grok-4.7", 0.002, 0.006),
+        ("azure/gpt-6.1-terra", 0.001, 0.005),
+        ("azure/gpt-6.1-sol", 0.002, 0.01),
+        ("azure/gpt-6.2-astra", 0.008, 0.04),
+    ],
+)
+def test_new_model_entries_price_standard_tier(
+    monkeypatch: pytest.MonkeyPatch,
+    model: str,
+    prompt_usd: float,
+    completion_usd: float,
+):
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    monkeypatch.setattr(litellm, "model_cost", litellm.get_model_cost_map(url=""))
+
+    actual_prompt, actual_completion = cost_per_token(model=model, prompt_tokens=1000, completion_tokens=1000)
+
+    assert actual_prompt == pytest.approx(prompt_usd)
+    assert actual_completion == pytest.approx(completion_usd)
+
+
+def test_gpt_6_2_astra_switches_to_long_context_tier_above_272k(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    monkeypatch.setattr(litellm, "model_cost", litellm.get_model_cost_map(url=""))
+
+    actual_prompt, actual_completion = cost_per_token(
+        model="azure/gpt-6.2-astra", prompt_tokens=300_000, completion_tokens=1000
+    )
+
+    assert actual_prompt == pytest.approx(4.8)
+    assert actual_completion == pytest.approx(0.06)
